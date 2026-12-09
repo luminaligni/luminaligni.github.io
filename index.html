@@ -24,21 +24,35 @@
 </head>
 <body>
 
-<header class="testata">
+<nav class="menu" aria-label="Menu principale">
+  <a href="#laboratorio">Il laboratorio</a>
+  <a href="#catalogo">Catalogo</a>
+  <a href="#segno">Il segno</a>
+  <a href="#contatti">Contatti</a>
+</nav>
+
+<header class="testata" id="inizio">
   <h1><img src="img/logo.svg" alt="Lumina Ligni" class="logo" width="240" height="284"></h1>
   <p class="motto">le luci del legno</p>
+  <p class="frase">Il legno è stato scelto,<br>lavorato e rifinito a mano,<br>un pezzo alla volta,<br>perché la luce<br>ne riveli le venature.</p>
+  <a class="avanti" href="#laboratorio" aria-label="Vai alla sezione successiva"><svg viewBox="0 0 32 17" width="32" height="17" aria-hidden="true"><path d="M5 4l11 9 11 -9"/></svg></a>
 </header>
 
 <main>
 
-  <section class="intro">
-    <p class="frase">Il legno è stato scelto,<br>lavorato e rifinito a mano,<br>un pezzo alla volta,<br>perché la luce<br>ne riveli le venature.</p>
-    <p>Lumina Ligni è un piccolo laboratorio di oggetti in legno e luce. Ogni pezzo nasce da tavole scelte una per una, prende forma in laboratorio e porta inciso il segno di Lumina Ligni.</p>
+  <section class="intro" id="laboratorio" aria-labelledby="t-laboratorio">
+    <h2 id="t-laboratorio">Il laboratorio</h2>
+    <p>Lumina Ligni è un piccolo laboratorio dove il legno incontra la luce. Ogni oggetto nasce da tavole scelte una per una per colore e venatura, viene tagliato, incollato e rifinito a mano, e porta inciso il segno del laboratorio.</p>
+    <p>Accostiamo legni chiari come l'acero e il frassino al noce canaletto e realizziamo pochi pezzi alla volta: per questo due oggetti non sono mai del tutto uguali.</p>
+  <a class="avanti" href="#catalogo" aria-label="Vai alla sezione successiva"><svg viewBox="0 0 32 17" width="32" height="17" aria-hidden="true"><path d="M5 4l11 9 11 -9"/></svg></a>
   </section>
 
-  <section class="prodotto" aria-labelledby="monolite">
+  <section class="catalogo" id="catalogo" aria-labelledby="t-catalogo">
+    <h2 id="t-catalogo">Catalogo</h2>
+
+    <article class="prodotto" aria-labelledby="monolite">
     <p class="etichetta">Portacandele</p>
-    <h2 id="monolite">Monolite</h2>
+    <h3 id="monolite">Monolite</h3>
     <p class="descrizione">Un blocco squadrato di legno chiaro, attraversato da una striscia di noce canaletto che sale lungo un fianco e passa sotto la fiamma. In tre altezze, da tenere da soli o insieme.</p>
 
     <div class="foto">
@@ -62,18 +76,22 @@
       <div><dt>Per</dt><dd>lumini con coppetta</dd></div>
     </dl>
     <p class="nota">Usare solo lumini con la loro coppetta e non lasciare mai la fiamma incustodita.</p>
+    </article>
+  <a class="avanti" href="#segno" aria-label="Vai alla sezione successiva"><svg viewBox="0 0 32 17" width="32" height="17" aria-hidden="true"><path d="M5 4l11 9 11 -9"/></svg></a>
   </section>
 
-  <section class="segno" aria-labelledby="il-segno">
+  <section class="segno" id="segno" aria-labelledby="il-segno">
     <img src="img/segno.svg" alt="" class="segno-img" width="96" height="63">
     <h2 id="il-segno">Il segno</h2>
     <p>Su ogni pezzo è inciso il segno di Lumina Ligni: una spirale che si apre in raggi di luce. Ogni oggetto è accompagnato dal suo certificato di autenticità.</p>
+  <a class="avanti" href="#contatti" aria-label="Vai alla sezione successiva"><svg viewBox="0 0 32 17" width="32" height="17" aria-hidden="true"><path d="M5 4l11 9 11 -9"/></svg></a>
   </section>
 
-  <section class="contatti" aria-labelledby="contatti">
-    <h2 id="contatti">Contatti</h2>
+  <section class="contatti" id="contatti" aria-labelledby="t-contatti">
+    <h2 id="t-contatti">Contatti</h2>
     <p>Per informazioni scrivi a<br><a href="mailto:luminaligni@gmail.com">luminaligni@gmail.com</a></p>
     <p>Segui il laboratorio su Instagram<br><a href="https://www.instagram.com/luminaligni/" rel="noopener">@luminaligni</a></p>
+  <a class="avanti su" href="#inizio" aria-label="Torna all’inizio"><svg viewBox="0 0 32 17" width="32" height="17" aria-hidden="true"><path d="M5 13l11 -9 11 9"/></svg></a>
   </section>
 
 </main>
@@ -82,6 +100,23 @@
   <p>© 2026 Lumina Ligni</p>
   <p>Questo sito non usa cookie né strumenti di tracciamento.</p>
 </footer>
+
+<script>
+  // evidenzia nel menu la sezione che si sta guardando (nessun dato raccolto, nessun cookie)
+  (function () {
+    var voci = document.querySelectorAll('.menu a');
+    if (!('IntersectionObserver' in window)) return;
+    var oss = new IntersectionObserver(function (elenco) {
+      elenco.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        voci.forEach(function (a) {
+          a.classList.toggle('attiva', a.getAttribute('href') === '#' + e.target.id);
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('#inizio, main > section').forEach(function (s) { oss.observe(s); });
+  })();
+</script>
 
 </body>
 </html>

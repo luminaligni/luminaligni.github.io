@@ -27,7 +27,34 @@
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 3.5rem; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* menu in alto, sempre visibile */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 2.2rem;
+  padding: 0.95rem 1rem;
+  background: rgba(244, 238, 226, 0.94);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--filo);
+  font-family: "Jost", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.menu a { text-decoration: none; color: var(--inchiostro); }
+.menu a:hover, .menu a:focus-visible { color: var(--tenue); text-decoration: underline; }
+.menu a.attiva { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.45em; }
+@media (max-width: 520px) {
+  .menu { gap: 0.3rem 1.1rem; font-size: 0.7rem; letter-spacing: 0.12em; padding: 0.8rem 0.6rem; }
+}
 
 body {
   margin: 0;
@@ -72,7 +99,7 @@ main > section {
 main > section + section { border-top: 1px solid var(--filo); }
 
 /* testata */
-.testata { padding: 4.5rem 1.25rem 1.5rem; }
+.testata { padding: 3.5rem 1.25rem 1.5rem; }
 .testata h1 { margin: 0; line-height: 0; }
 .logo { width: min(240px, 55vw); height: auto; }
 .motto {
@@ -86,9 +113,10 @@ main > section + section { border-top: 1px solid var(--filo); }
 .frase {
   font-size: 1.45rem;
   line-height: 1.55;
-  margin: 0 0 2rem;
+  margin: 3rem 0 0;
 }
-.intro p:last-child { color: #4f3f33; }
+.intro p { color: #4f3f33; margin: 0 0 1rem; }
+
 
 /* prodotto */
 .etichetta {
@@ -99,7 +127,11 @@ main > section + section { border-top: 1px solid var(--filo); }
   color: var(--tenue);
   margin: 0 0 0.4rem;
 }
-.prodotto h2 {
+.prodotto { margin-top: 1rem; }
+.prodotto h3 {
+  margin: 0 0 1.2rem;
+  font-family: "Jost", sans-serif;
+  text-transform: uppercase;
   font-size: 1.9rem;
   letter-spacing: 0.2em;
   padding-left: 0.2em;
@@ -164,3 +196,50 @@ figcaption {
   color: var(--tenue);
 }
 .piede p { margin: 0.3rem 0; }
+
+/* 09/12: una sezione per schermata, "a scatto" con la rotellina (solo su schermi grandi;
+   sul telefono lo scorrimento resta libero, piu' naturale col dito) */
+@media (min-width: 860px) and (min-height: 600px) {
+  html { scroll-snap-type: y mandatory; }
+  .testata, main > section {
+    scroll-snap-align: start;
+    min-height: calc(100vh - 3.3rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  main > section + section { border-top: 0; }
+  main > section > * { width: 100%; }
+  main > section > img { width: auto; }
+  .piede { scroll-snap-align: end; }
+}
+
+/* 09/12: freccia in fondo a ogni schermata, porta alla sezione successiva (l'ultima torna all'inizio) */
+.avanti {
+  display: none;
+  width: 48px;
+  height: 40px;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  color: var(--tenue);
+}
+.avanti svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.avanti:hover, .avanti:focus-visible { color: var(--inchiostro); }
+@media (prefers-reduced-motion: no-preference) {
+  .avanti:not(.su) svg { animation: respiro 2.6s ease-in-out infinite; }
+}
+@keyframes respiro {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+/* sul telefono solo nella prima schermata */
+.testata .avanti { display: flex; margin-top: 2.5rem; }
+@media (min-width: 860px) and (min-height: 600px) {
+  .testata, main > section { position: relative; }
+  .avanti { display: flex; position: absolute; left: 50%; bottom: 1.2rem; transform: translateX(-50%); margin: 0; width: 48px; }
+  .catalogo .avanti { position: static; transform: none; margin: 2.5rem auto 0; }
+}
