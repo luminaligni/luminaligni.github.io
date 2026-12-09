@@ -1,0 +1,166 @@
+/* Lumina Ligni - sito vetrina (09/12/2026)
+   Colori del marchio: avorio #f4eee2 (fondo), marrone #3a2a1f (inchiostro).
+   Caratteri ospitati qui (licenza SIL OFL, vedi font/OFL.txt): Jost per testi ed etichette, corsivo di Source Serif 4
+   (rinominato "LL Corsivo" nel sottoinsieme) per frase, motto, didascalie e nota. Scelta del 09/12/2026. */
+
+@font-face {
+  font-family: "LL Corsivo";
+  src: url("font/sourceserif-italic.woff") format("woff");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("font/jost.woff") format("woff");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --fondo: #f4eee2;
+  --inchiostro: #3a2a1f;
+  --tenue: #7a6a5c;
+  --filo: #d8cdb9;
+  --largo: 880px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--inchiostro);
+  font-family: "Jost", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { color: var(--tenue); }
+
+/* tutte le parti in corsivo: la "voce" del laboratorio */
+.motto, .frase, figcaption, .nota {
+  font-family: "LL Corsivo", Georgia, serif;
+  font-style: italic;
+  font-weight: 380;
+}
+
+h2 {
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  font-size: 1.05rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  margin: 0 0 1.2rem;
+  padding-left: 0.32em;              /* compensa la spaziatura dopo l'ultima lettera */
+}
+
+main > section {
+  max-width: var(--largo);
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem;
+}
+main > section + section { border-top: 1px solid var(--filo); }
+
+/* testata */
+.testata { padding: 4.5rem 1.25rem 1.5rem; }
+.testata h1 { margin: 0; line-height: 0; }
+.logo { width: min(240px, 55vw); height: auto; }
+.motto {
+  margin: 1.4rem 0 0;
+  font-size: 1.3rem;
+  color: var(--tenue);
+}
+
+/* introduzione */
+.intro { max-width: 640px !important; }
+.frase {
+  font-size: 1.45rem;
+  line-height: 1.55;
+  margin: 0 0 2rem;
+}
+.intro p:last-child { color: #4f3f33; }
+
+/* prodotto */
+.etichetta {
+  font-family: "Jost", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tenue);
+  margin: 0 0 0.4rem;
+}
+.prodotto h2 {
+  font-size: 1.9rem;
+  letter-spacing: 0.2em;
+  padding-left: 0.2em;
+  font-weight: 500;
+}
+.descrizione { max-width: 560px; margin: 0 auto 2.5rem; }
+
+.foto {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin: 0 auto 2.5rem;
+}
+@media (min-width: 860px) {
+  .foto { grid-template-columns: 1fr 1fr; }
+}
+figure { margin: 0; }
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+figcaption {
+  margin-top: 0.7rem;
+  font-size: 1.15rem;
+  color: var(--tenue);
+}
+
+.dati {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem 3rem;
+  margin: 0 0 1.5rem;
+}
+.dati dt {
+  font-family: "Jost", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--tenue);
+  margin-bottom: 0.3rem;
+}
+.dati dd { margin: 0; }
+.nota { font-size: 1.05rem; color: var(--tenue); margin: 0; }
+
+/* segno */
+.segno-img { width: 96px; height: auto; margin-bottom: 1.2rem; }
+.segno p { max-width: 520px; margin: 0 auto; }
+
+/* contatti */
+.contatti p { margin: 0 0 1.4rem; }
+.contatti a { font-size: 1.2rem; }
+
+/* piede */
+.piede {
+  padding: 2rem 1.25rem 3rem;
+  font-family: "Jost", sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--tenue);
+}
+.piede p { margin: 0.3rem 0; }
